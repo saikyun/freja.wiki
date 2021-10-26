@@ -8,7 +8,7 @@ To see where this file resides (it differs based on OS), run `freja --paths`
 
 ## Changing hotkeys
 
-The default hotkeys are in (`freja/default-hotkeys.janet`)[https://github.com/saikyun/freja/blob/main/freja/default-hotkeys.janet].
+The default hotkeys are in [`freja/default-hotkeys.janet`](https://github.com/saikyun/freja/blob/main/freja/default-hotkeys.janet).
 
 There are different tables which contain context specific hotkeys.
 
