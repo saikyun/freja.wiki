@@ -46,17 +46,16 @@ You should see the caret being moved, then some text being entered in the editor
 
 (defn run-commands
   [& _]
-  (do
-    (print "running commands")
-    (ev/spawn
-      (ev/sleep 0.2)
-      (loop [c :in commands]
-        (ev/sleep 0.000001) # this means we will get ~1 input per frame
-        (print "pushing c: ")
-        (pp c)
-        (if (= :char (first c))
-          (e/push! frp/chars @[;c])
-          (e/push! frp/keyboard @[;c]))))))
+  (print "running commands")
+  (ev/spawn
+    (ev/sleep 0.2)
+    (loop [c :in commands]
+      (ev/sleep 0.000001) # this means we will get ~1 input per frame
+      (print "pushing c: ")
+      (pp c)
+      (if (= :char (first c))
+        (e/push! frp/chars @[;c])
+        (e/push! frp/keyboard @[;c])))))
 
 (dh/global-set-key [:control :r] run-commands)
 
