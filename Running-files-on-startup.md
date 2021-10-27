@@ -6,7 +6,8 @@ The following can run arbitrary code, so don't use this on files you don't trust
 
 By running `freja --dofile path/to/file.janet`, Freja will run `main/run-file` (which in turn calls `file-handling/freja-dofile`) on the path provided.
 
-Example:
+### Example
+
 ```
 $ cat test-dofile.janet
 (import freja/state)
@@ -24,8 +25,13 @@ This can be useful for automatic testing.
 
 ## Automatic testing
 
-Put the following code in `example-automatic-test.janet`, then run `freja --dofile example-automatic-test.janet`.
+Put the code under Example in `example-automatic-test.janet`, then run `freja --dofile example-automatic-test.janet`.
 You should see the caret being moved, then some text being entered in the editor window.
+
+### Caveat
+Currently modifiers (like `:left-control`) does not use the event-system, which means you can not replay those. There is an issue for this: https://github.com/saikyun/freja/issues/53
+
+### Example
 
 ```
 (import freja/frp)
