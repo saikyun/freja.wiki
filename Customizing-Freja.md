@@ -32,7 +32,7 @@ Put this in your `init.janet`:
 # Bindings inspired by: https://readline.kablamo.org/emacs.html
 
 (input/set-key dh/gb-binds [:control :f] nil) # Remove default search binding
-(input/set-key dh/gb-binds [:control :alt :f] dh/search) # Add alternative search binding
+(input/set-key dh/gb-binds [:control :alt :f] dh/search-dialogue) # Add alternative search binding
 
 (dh/global-set-key [:control :a] dh/move-to-start-of-line) # Move to the start of the current line.
 (dh/global-set-key [:control :e] dh/move-to-end-of-line) # Move to the end of the line.
