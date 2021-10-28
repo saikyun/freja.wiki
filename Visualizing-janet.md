@@ -36,3 +36,7 @@ Start Freja, insert the following code, and hit Ctrl+L:
                    (c/draw-text (string/format "%p" obj-to-inspect)
                                 [0 0]))}]]]))
 ```
+
+You should see the number increasing in the right pane.
+
+Now try changing `inc` to `dec`, and hit Ctrl+L again. This way you can quickly get a feeling for how your code changes the data.
