@@ -6,9 +6,15 @@ The textareas in Freja has a few hooks:
 
 ## Cache
 
+
+You can implement a cache per line using hooks.
+
 The purpose of a cache in this context is to only run code whenever a line actually changes. This is to maintain performance on big file. Certain operations are costly, and would slow Freja down if called on the whole buffer each time something changes.
 
-You can implement a cache per line using this approach:
+### Example code
+
+Copy-paste into freja, then hit Ctrl+L. After that, you should be able to see some prints whenever the file changes. You can also put the cursor after `cache` and hit Ctrl+Enter, to see the content of the cache. It should contain all lines up until the bottom of the screen.
+
 ```
 (import freja/state)
 
