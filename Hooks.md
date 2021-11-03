@@ -9,7 +9,7 @@ The textareas in Freja has a few hooks:
 
 You can implement a cache per line using hooks.
 
-The purpose of a cache in this context is to only run code whenever a line actually changes. This is to maintain performance on big file. Certain operations are costly, and would slow Freja down if called on the whole buffer each time something changes.
+The purpose of a cache in this context is to only run code whenever a line actually changes. This is to maintain performance on big files. Certain operations are costly, and would slow Freja down if called on the whole buffer each time something changes.
 
 ### Example code
 
