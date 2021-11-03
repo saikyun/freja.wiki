@@ -39,10 +39,13 @@ Copy-paste into freja, then hit Ctrl+L. After that, you should be able to see so
       (print "pushing nil to i: " i)
       (array/push cache nil))
     # so we copy the buffer
+    (print "line added to cache: " current-line)
     (array/insert cache line-i (string current-line))))
 
 # to recalculate all cache, we can clear lines
 (array/clear (gap-buffer :lines))
+# and say that it was changed
+(put gap-buffer :changed true)
 
 (gb/add-hook
   gap-buffer
