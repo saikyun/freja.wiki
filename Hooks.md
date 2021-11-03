@@ -16,6 +16,7 @@ The purpose of a cache in this context is to only run code whenever a line actua
 Copy-paste into freja, then hit Ctrl+L. After that, you should be able to see some prints whenever the file changes. You can also put the cursor after `cache` and hit Ctrl+Enter, to see the content of the cache. It should contain all lines up until the bottom of the screen.
 
 ```
+(import freja/new_gap_buffer :as gb)
 (import freja/state)
 
 # will contain the text in all lines
@@ -23,7 +24,7 @@ Copy-paste into freja, then hit Ctrl+L. After that, you should be able to see so
 
 (def gap-buffer (get-in state/editor-state [:left-state :editor :gb]))
 
-(add-hook
+(gb/add-hook
   gap-buffer
   # the hook we want to use
   :hooks/new-line
@@ -43,7 +44,7 @@ Copy-paste into freja, then hit Ctrl+L. After that, you should be able to see so
 # to recalculate all cache, we can clear lines
 (array/clear (gap-buffer :lines))
 
-(add-hook
+(gb/add-hook
   gap-buffer
   :hooks/invalidate-cache
   :store-lines
