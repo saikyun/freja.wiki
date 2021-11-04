@@ -12,10 +12,10 @@ The default hotkeys are in [`freja/default-hotkeys.janet`](https://github.com/sa
 
 There are different tables which contain context-specific hotkeys.
 
-`global-keys` -- used by all text areas, this is set as a prototype to the following hotkey tables
-`gb-binds` -- used by main text area, i.e. where you generally edit your code
-`file-open-binds` -- used in the file open area, that opens when you press `File > Open`
-`search-binds` -- used in the search area, opened by `Edit > Search`
+* `global-keys` -- used by all text areas, this is set as a prototype to the following hotkey tables
+* `gb-binds` -- used by main text area, i.e. where you generally edit your code
+* `file-open-binds` -- used in the file open area, that opens when you press `File > Open`
+* `search-binds` -- used in the search area, opened by `Edit > Search`
 
 To set global hotkeys, use `default-hotkeys/global-set-key`. To set context-specific hotkeys, use `input/set-key`.
 
