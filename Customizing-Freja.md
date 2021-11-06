@@ -42,7 +42,7 @@ Put this in your `init.janet`:
 (dh/global-set-key [:alt :b] dh/backward-word) # Move back to the start of the current or previous word.
 ```
 
-## Brett Victorian slider
+## Bret Victorian slider
 
 Let's create a slider to change code. Currently hard coded on which line the slider will be rendered, so think of it as a proof of concept.
 Copy-paste it, scroll to the top (or hit `Ctrl+Home`) and hit Ctrl+L.
