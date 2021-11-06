@@ -45,7 +45,7 @@ Put this in your `init.janet`:
 ## Brett Victorian slider
 
 Let's create a slider to change code. Currently hard coded on which line the slider will be rendered, so think of it as a proof of concept.
-Copy-paste it and hit Ctrl+L.
+Copy-paste it, scroll to the top (or hit `Ctrl+Home`) and hit Ctrl+L.
 
 ```
 (import freja/hiccup :as h)
