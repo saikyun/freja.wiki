@@ -31,6 +31,10 @@ You should see the caret being moved, then some text being entered in the editor
 ### Caveat
 Currently modifiers (like `:left-control`) does not use the event-system, which means you can not replay those. There is an issue for this: https://github.com/saikyun/freja/issues/53
 
+### Avoiding saving after the code has ran
+
+Freja saves by default when quitting. One way to avoid this is to run `os/exit`. One can use this to signal success and failure too, i.e. `(os/exit 0)` = success, `(os/exit 1)` = failure.
+
 ### Example
 
 ```
