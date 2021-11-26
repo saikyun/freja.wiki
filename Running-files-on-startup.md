@@ -28,12 +28,13 @@ This can be useful for automatic testing.
 Put the code under Example in `example-automatic-test.janet`, then run `freja --dofile example-automatic-test.janet`.
 You should see the caret being moved, then some text being entered in the editor window.
 
-### Caveat
-Currently modifiers (like `:left-control`) does not use the event-system, which means you can not replay those. There is an issue for this: https://github.com/saikyun/freja/issues/53
-
 ### Avoiding saving after the code has ran
 
 Freja saves by default when quitting. One way to avoid this is to run `os/exit`. One can use this to signal success and failure too, i.e. `(os/exit 0)` = success, `(os/exit 1)` = failure.
+
+### Must release keys
+
+If you don't want to trigger `:key-repeat` events, you must release the key after emitting a `:key-down` event. Do this by emitting a `:key-release` event.
 
 ### Example
 
@@ -45,9 +46,13 @@ Freja saves by default when quitting. One way to avoid this is to run `os/exit`.
 
 (var commands
   @[@[:key-down :down]
+    @[:key-release :down]
     @[:key-down :down]
+    @[:key-release :down]
     @[:key-down :down]
+    @[:key-release :down]
     @[:key-down :down]
+    @[:key-release :down]
     @[:char :h]
     @[:char :e]
     @[:char :l]
@@ -60,7 +65,7 @@ Freja saves by default when quitting. One way to avoid this is to run `os/exit`.
   (ev/spawn
     (ev/sleep 0.2)
     (loop [c :in commands]
-      (ev/sleep 0.000001) # this means we will get ~1 input per frame
+      (ev/sleep 0.0000001) # this means we will get ~1 input per frame
       (print "pushing c: ")
       (pp c)
       (if (= :char (first c))
