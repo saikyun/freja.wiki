@@ -28,7 +28,7 @@ as in "flash-cursor-position subscribes to things that happens".
 
 The easiest way to figure out what "things that can happen" actually are, is to call:
 ```
-(use ./misc/frp4)
+(use freja/frp)
 (subscribe! mouse pp)
 ```
 If you are reading this in Freja, you can put the cursor after each ) and hit Ctrl+Enter. Then try clicking somewhere and look in your terminal.
