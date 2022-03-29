@@ -1,4 +1,3 @@
-````
 ## Overview
 
 frp4 is used to:
@@ -118,5 +117,3 @@ Emits an event each new frame.
 
 ### `rerender`
 Emits events when rerendering is needed.
-
-````
